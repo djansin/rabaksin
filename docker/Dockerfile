@@ -37,7 +37,7 @@ ARG NGINX_TAG=alpine
 # =============================================================================
 # Stage: bootstrap
 # Base Image: node:${NODE_TAG}
-# Description: This stage sets up the base environment for the frontend application. 
+# Description: This stage sets up the base environment for the Nuxt.js application. 
 #              It uses a Node.js base image, sets the working directory, copies the 
 #              package.json and package-lock.json files, and installs the dependencies 
 #              using npm ci. This stage is used as a foundation for both development 
@@ -60,12 +60,40 @@ RUN npm ci
 # =============================================================================
 FROM bootstrap as development
 
+# -----------------------------------------------------------------------------
+# Configure Container Scripts and Entrypoint
+# -----------------------------------------------------------------------------
+# Description: Copies maintenance scripts and makes them executable.
+#              These scripts handle database migrations, static file collection,
+#              and other maintenance tasks.
+# -----------------------------------------------------------------------------
+COPY ./docker/scripts /usr/local/bin/maintenance
+
+# Convert scripts to Unix line endings (fix Windows CRLF issues)
+# Remove carriage returns (\r) from Windows line endings
+RUN find /usr/local/bin/maintenance -type f -exec sed -i 's/\r$//' {} \;
+
+# Make all scripts executable and move to PATH
+# This allows running them as commands from anywhere in the container
+RUN chmod a+x /usr/local/bin/maintenance/* \
+    && mv /usr/local/bin/maintenance/* /usr/local/bin \
+    && rmdir /usr/local/bin/maintenance
+
+# ------------------------------------------------------------------------------
+# Copy Application Source Code
+# ------------------------------------------------------------------------------
 # Set the working directory inside the container to /app
 WORKDIR /app
 
 # Copy the entire application source code to the working directory
 COPY . .
 
+# -----------------------------------------------------------------------------
+# Configure Container Runtime
+# -----------------------------------------------------------------------------
+# Description: Sets environment variables for API and WebSocket URLs, as well as the default locale.
+#              These variables can be overridden at runtime to configure the application.
+# -----------------------------------------------------------------------------
 # Expose port 5173 for the development server
 EXPOSE 5173
 
