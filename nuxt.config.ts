@@ -2,7 +2,11 @@
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineNuxtConfig({
-  modules: ['@nuxtjs/i18n', '@nuxtjs/color-mode'],
+  modules: [
+    '@nuxtjs/i18n',
+    '@nuxtjs/color-mode',
+    '@vueuse/nuxt/module'
+  ],
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   css: ['@/assets/css/main.css'],
@@ -16,6 +20,7 @@ export default defineNuxtConfig({
     langDir: 'locales',             // Specify the directory for locale files
     defaultLocale: 'fa',            // Set the default locale to Persian (Farsi)
     strategy: 'no_prefix',          // Use no prefix strategy for URLs
+    legacy: false,                  // Disable legacy mode for Vue I18n
     detectBrowserLanguage: {
       useCookie: true,              // Enable browser language detection
       cookieKey: 'i18n_redirected', // Cookie key to store the detected language
