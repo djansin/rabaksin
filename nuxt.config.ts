@@ -2,7 +2,7 @@
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineNuxtConfig({
-  modules: ['@nuxtjs/i18n'],
+  modules: ['@nuxtjs/i18n', '@nuxtjs/color-mode'],
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   css: ['@/assets/css/main.css'],
@@ -21,8 +21,23 @@ export default defineNuxtConfig({
       cookieKey: 'i18n_redirected', // Cookie key to store the detected language
     },
     locales: [
-      { code: 'fa', language: 'fa-IR', name: 'فارسی', file: 'fa-IR.json' },
-      { code: 'en', language: 'en-US', name: 'English', file: 'en-US.json' },
+      {
+        code: 'fa',         // Language code for Persian (Farsi)
+        language: 'fa-IR',  // Language tag for Persian (Farsi)
+        name: 'فارسی',      // Display name for Persian (Farsi)
+        file: 'fa-IR.json'  // Specify the corresponding JSON file for Persian (Farsi)
+      },
+      {
+        code: 'en',         // Language code for English
+        language: 'en-US',  // Language tag for English
+        name: 'English',    // Display name for English
+        file: 'en-US.json'  // Specify the corresponding JSON file for English
+      },
     ],
   },
+  colorMode: {
+    preference: 'system', // Default value of $color-mode CSS variable
+    fallback: 'light',    // Fallback value if not system preference found
+    classSuffix: '',      // Suffix for the class applied to the body element
+  }
 })
