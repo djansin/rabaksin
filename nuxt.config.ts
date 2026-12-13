@@ -30,13 +30,15 @@ export default defineNuxtConfig({
         code: 'fa',         // Language code for Persian (Farsi)
         language: 'fa-IR',  // Language tag for Persian (Farsi)
         name: 'فارسی',      // Display name for Persian (Farsi)
-        file: 'fa-IR.json'  // Specify the corresponding JSON file for Persian (Farsi)
+        file: 'fa-IR.json', // Specify the corresponding JSON file for Persian (Farsi)
+        dir: 'rtl'          // Set the text direction to right-to-left for Persian (Farsi)
       },
       {
         code: 'en',         // Language code for English
         language: 'en-US',  // Language tag for English
         name: 'English',    // Display name for English
-        file: 'en-US.json'  // Specify the corresponding JSON file for English
+        file: 'en-US.json', // Specify the corresponding JSON file for English
+        dir: 'ltr'          // Set the text direction to left-to-right for English
       },
     ],
   },

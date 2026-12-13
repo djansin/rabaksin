@@ -1,3 +1,44 @@
 {
-    "sitename": "رابکسین"
+    "app": {
+        "title": "رابکسین"
+    },
+    "settings": {
+        "language": "زبان",
+        "fontSize": "اندازه قلم",
+        "fontSmall": "کوچک",
+        "fontMedium": "متوسط",
+        "fontLarge": "بزرگ",
+        "theme": "پوسته",
+        "themeSystem": "سیستمی",
+        "themeLight": "روشن",
+        "themeDark": "تاریک",
+        "login": "ورود",
+        "logout": "خروج",
+        "profile": "پروفایل"
+    },
+    "nav": {
+        "home": "خانه",
+        "dashboard": "داشبورد",
+        "notifications": "اعلان‌ها",
+        "profile": "پروفایل",
+        "menu": "منو",
+        "close": "بستن",
+        "mainNavigation": "ناوبری اصلی"
+    },
+    "footer": {
+        "tagline": "داشبوردی واکنش‌گرا، چندزبانه و مدرن برای مدیریت ارتباطات.",
+        "product": "محصول",
+        "features": "امکانات",
+        "pricing": "قیمت‌گذاری",
+        "changelog": "تغییرات",
+        "company": "شرکت",
+        "about": "درباره ما",
+        "blog": "وبلاگ",
+        "contact": "تماس",
+        "legal": "قانونی",
+        "privacy": "حریم خصوصی",
+        "terms": "شرایط استفاده",
+        "cookies": "کوکی‌ها",
+        "rights": "تمامی حقوق محفوظ است."
+    }
 }

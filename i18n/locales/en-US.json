@@ -1,3 +1,44 @@
 {
-    "sitename": "Rabaksin"
+    "app": {
+        "title": "Rabaksin"
+    },
+    "settings": {
+        "language": "Language",
+        "fontSize": "Font Size",
+        "fontSmall": "Small",
+        "fontMedium": "Medium",
+        "fontLarge": "Large",
+        "theme": "Theme",
+        "themeSystem": "System",
+        "themeLight": "Light",
+        "themeDark": "Dark",
+        "login": "Login",
+        "logout": "Logout",
+        "profile": "Profile"
+    },
+    "nav": {
+        "home": "Home",
+        "dashboard": "Dashboard",
+        "notifications": "Notifications",
+        "profile": "Profile",
+        "menu": "Menu",
+        "close": "Close",
+        "mainNavigation": "Main navigation"
+    },
+    "footer": {
+        "tagline": "A responsive, multilingual, modern dashboard for managing communications.",
+        "product": "Product",
+        "features": "Features",
+        "pricing": "Pricing",
+        "changelog": "Changelog",
+        "company": "Company",
+        "about": "About",
+        "blog": "Blog",
+        "contact": "Contact",
+        "legal": "Legal",
+        "privacy": "Privacy",
+        "terms": "Terms",
+        "cookies": "Cookies",
+        "rights": "All rights reserved."
+    }
 }
