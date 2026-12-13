@@ -1,17 +1,50 @@
+interface AuthUser {
+    name: string
+    pk?: number
+    email?: string | null
+}
+
 export const useAppPreferences = () => {
     const colorMode = useColorMode()
     const { locale, locales, setLocale, t } = useI18n()
 
+    // ---------------------------------------------------------------
+    // Auth — persisted in a cookie so it survives page refreshes
+    // ---------------------------------------------------------------
+    const authUser = useCookie<AuthUser | null>('auth_user', {
+        default: () => null,
+        maxAge: 60 * 60 * 24 * 7, // 7 days
+        sameSite: 'lax',
+        secure: import.meta.env.PROD,
+    })
+
+    // Derived, reactive: update automatically when `authUser` changes
+    const isAuthenticated = computed(() => !!authUser.value)
+    const user = computed(() => authUser.value)
+
+    const setUser = (data: AuthUser | null) => {
+        authUser.value = data
+    }
+
+    const logout = () => {
+        authUser.value = null
+        if (import.meta.client) {
+            localStorage.removeItem('access_token')
+            localStorage.removeItem('refresh_token')
+        }
+        navigateTo('/login')
+    }
+
+    // ---------------------------------------------------------------
+    // Direction, font size, theme, locale
+    // ---------------------------------------------------------------
     const direction = computed(
-        () => locales.value.find(l => l.code === locale.value)?.dir || 'ltr'
+        () => locales.value.find(l => l.code === locale.value)?.dir || 'ltr',
     )
 
     const fontSize = useCookie<'sm' | 'md' | 'lg'>('app-font-size', {
         default: () => 'md',
     })
-
-    const isAuthenticated = useState('isAuthenticated', () => false)
-    const user = useState<{ name: string } | null>('user', () => null)
 
     const themeOptions = computed(() => [
         { value: 'system', label: t('settings.themeSystem') },
@@ -26,7 +59,7 @@ export const useAppPreferences = () => {
     ])
 
     const localeOptions = computed(() =>
-        locales.value.map(loc => ({ value: loc.code, label: loc.name }))
+        locales.value.map(loc => ({ value: loc.code, label: loc.name })),
     )
 
     const setTheme = (theme: 'light' | 'dark' | 'system') => {
@@ -36,13 +69,7 @@ export const useAppPreferences = () => {
     const setFontSize = (size: 'sm' | 'md' | 'lg') => {
         fontSize.value = size
     }
-    const logout = () => {
-        isAuthenticated.value = false
-        user.value = null
-        navigateTo('/login')
-    }
 
-    // Update the font size class on the HTML element when the font size changes
     if (import.meta.client) {
         watchEffect(() => {
             const html = document.documentElement
@@ -53,7 +80,7 @@ export const useAppPreferences = () => {
 
     return {
         colorMode, locale, direction, fontSize,
-        isAuthenticated, user,
+        isAuthenticated, user, authUser, setUser,
         themeOptions, fontSizeOptions, localeOptions,
         setTheme, changeLocale, setFontSize, logout, t,
     }

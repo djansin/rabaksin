@@ -40,5 +40,87 @@
         "terms": "Terms",
         "cookies": "Cookies",
         "rights": "All rights reserved."
+    },
+    "auth": {
+        "login": {
+            "title": "Sign in",
+            "subtitle": "Enter your login identifier",
+            "credentialsTitle": "Verify your identity",
+            "credentialsSubtitle": "Signing in as {identifier}",
+            "continue": "Continue",
+            "changeIdentifier": "Change identifier",
+            "submitPassword": "Sign in",
+            "submitCode": "Verify code",
+            "submitting": "Signing in...",
+            "requestCode": "Request one-time code",
+            "sendingCode": "Sending...",
+            "resendCode": "Resend code",
+            "resending": "Sending...",
+            "codeSent": "A verification code has been sent to {identifier}.",
+            "usePassword": "Use password instead",
+            "forgotPassword": "Forgot your password?"
+        },
+        "fields": {
+            "identifier": "Login identifier",
+            "identifierPlaceholder": "Email, phone, or username",
+            "identifierHint": "If you enter an email or phone, you can request a one-time code.",
+            "password": "Password",
+            "passwordPlaceholder": "Enter your password",
+            "code": "Verification code",
+            "codePlaceholder": "6 digits"
+        },
+        "errors": {
+            "identifierRequired": "Please enter your login identifier.",
+            "unexpected": "An unexpected error occurred. Please try again."
+        }
+    },
+    "home": {
+        "hero": {
+            "badge": "New version released",
+            "title": "A modern dashboard for",
+            "titleAccent": "communication management",
+            "subtitle": "A responsive, multilingual, and secure platform for managing emails, SMS, and notifications — with full RTL/LTR support.",
+            "ctaStart": "Get started",
+            "ctaDashboard": "Go to dashboard",
+            "ctaLearnMore": "Learn more"
+        },
+        "features": {
+            "title": "Everything for better communication",
+            "subtitle": "Tools that help your team work faster, safer, and smarter.",
+            "secure": {
+                "title": "Advanced security",
+                "description": "JWT authentication, two-factor verification, and active session management."
+            },
+            "multilingual": {
+                "title": "Multilingual",
+                "description": "Full support for Persian, English, and more with automatic RTL/LTR."
+            },
+            "theming": {
+                "title": "Customizable themes",
+                "description": "Light, dark, and system modes with automatic detection."
+            },
+            "realtime": {
+                "title": "Real-time notifications",
+                "description": "Receive instant notifications via WebSocket."
+            },
+            "responsive": {
+                "title": "Responsive",
+                "description": "Consistent experience across mobile, tablet, and desktop."
+            },
+            "customizable": {
+                "title": "Customizable",
+                "description": "Adjust font size, language, and theme to your preference."
+            }
+        },
+        "stats": {
+            "users": "Active users",
+            "uptime": "Uptime",
+            "support": "Support",
+            "rating": "User rating"
+        },
+        "cta": {
+            "title": "Ready to get started?",
+            "subtitle": "Create your account now and enjoy all the features."
+        }
     }
 }

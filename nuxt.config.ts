@@ -2,6 +2,11 @@
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineNuxtConfig({
+  runtimeConfig: {
+    public: {
+      apiBase: process.env.API_BASE_URL || 'http://localhost:9000',
+    },
+  },
   modules: [
     '@nuxtjs/i18n',
     '@nuxtjs/color-mode',
