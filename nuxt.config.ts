@@ -13,7 +13,7 @@ export default defineNuxtConfig({
   },
   i18n: {
     lazy: true,                     // Enable lazy loading of locale files
-    langDir: 'locales/',            // Specify the directory for locale files
+    langDir: 'locales',             // Specify the directory for locale files
     defaultLocale: 'fa',            // Set the default locale to Persian (Farsi)
     strategy: 'no_prefix',          // Use no prefix strategy for URLs
     detectBrowserLanguage: {
