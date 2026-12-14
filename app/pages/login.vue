@@ -1,3 +1,4 @@
+<!-- app/pages/login.vue -->
 <script setup lang="ts">
 import { extractErrorMessage, useApi, saveTokens } from '~/composables/useApi'
 
@@ -27,6 +28,17 @@ const identifier = ref('')
 const password = ref('')
 const code = ref('')
 const useCodeMode = ref(false)
+
+// ---------------------------------------------------------------
+// Toast
+// ---------------------------------------------------------------
+const toastMessage = ref<string | null>(null)
+const toastType = ref<'success' | 'error' | 'info'>('success')
+
+const showToast = (message: string, type: 'success' | 'error' | 'info' = 'success') => {
+    toastMessage.value = message
+    toastType.value = type
+}
 
 // ---------------------------------------------------------------
 // Identifier-shape detection
@@ -81,8 +93,12 @@ const handleRequestCode = async () => {
 
         codeSent.value = true
         useCodeMode.value = true
+        showToast(
+            t('auth.login.codeSent', { identifier: identifier.value }),
+            'info',
+        )
     } catch {
-        serverError.value = t('auth.errors.unexpected')
+        showToast(t('auth.errors.unexpected'), 'error')
     } finally {
         isSendingCode.value = false
     }
@@ -139,7 +155,7 @@ const handleLogin = async () => {
             await router.push('/dashboard')
         }
     } catch {
-        serverError.value = t('auth.errors.unexpected')
+        showToast(t('auth.errors.unexpected'), 'error')
     } finally {
         isSubmitting.value = false
     }
@@ -149,8 +165,8 @@ const handleLogin = async () => {
 <template>
     <div class="flex min-h-[calc(100dvh-4rem)] items-center justify-center px-4 py-12">
         <div class="w-full max-w-md">
-            <div class="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm
-               dark:border-gray-800 dark:bg-gray-900">
+            <div
+                class="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm dark:border-gray-800 dark:bg-gray-900">
                 <!-- Header -->
                 <div class="mb-6 text-center">
                     <h1 class="text-2xl font-bold text-gray-900 dark:text-white">
@@ -170,9 +186,9 @@ const handleLogin = async () => {
                 </div>
 
                 <!-- Server error banner -->
-                <div v-if="serverError" class="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm
-                 text-red-700 dark:border-red-800 dark:bg-red-900/20
-                 dark:text-red-400" role="alert">
+                <div v-if="serverError"
+                    class="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700 dark:border-red-800 dark:bg-red-900/20 dark:text-red-400"
+                    role="alert">
                     {{ serverError }}
                 </div>
 
@@ -180,27 +196,13 @@ const handleLogin = async () => {
                 <!-- STEP 1: Identifier                                    -->
                 <!-- ===================================================== -->
                 <form v-if="step === 'identifier'" class="space-y-4" @submit.prevent="handleIdentifierSubmit">
-                    <div>
-                        <label for="identifier" class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                            {{ t('auth.fields.identifier') }}
-                        </label>
+                    <AppFormField :label="t('auth.fields.identifier')" for="identifier"
+                        :hint="t('auth.fields.identifierHint')">
                         <input id="identifier" v-model="identifier" type="text" required autocomplete="username"
-                            autofocus class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2
-                     text-sm text-gray-900 placeholder-gray-400
-                     focus:border-primary-500 focus:outline-none focus:ring-2
-                     focus:ring-primary-500/20
-                     dark:border-gray-700 dark:bg-gray-800 dark:text-white
-                     dark:placeholder-gray-500" :placeholder="t('auth.fields.identifierPlaceholder')" />
-                        <p class="mt-1.5 text-xs text-gray-500 dark:text-gray-400">
-                            {{ t('auth.fields.identifierHint') }}
-                        </p>
-                    </div>
+                            autofocus class="input-field" :placeholder="t('auth.fields.identifierPlaceholder')" />
+                    </AppFormField>
 
-                    <button type="submit" class="w-full rounded-lg bg-primary-600 px-4 py-2.5 text-sm
-                   font-semibold text-white transition-colors hover:bg-primary-700
-                   focus:outline-none focus-visible:ring-2
-                   focus-visible:ring-primary-500 focus-visible:ring-offset-2
-                   dark:focus-visible:ring-offset-gray-900">
+                    <button type="submit" class="btn-primary w-full">
                         {{ t('auth.login.continue') }}
                     </button>
                 </form>
@@ -209,8 +211,10 @@ const handleLogin = async () => {
                 <!-- STEP 2: Credentials                                   -->
                 <!-- ===================================================== -->
                 <form v-else class="space-y-4" @submit.prevent="handleLogin">
-                    <button type="button" class="mb-2 inline-flex items-center gap-1 text-xs text-gray-500
-                   hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200" @click="backToIdentifier">
+                    <!-- Back link -->
+                    <button type="button"
+                        class="mb-2 inline-flex items-center gap-1 text-xs text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+                        @click="backToIdentifier">
                         <svg class="h-3 w-3 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2" aria-hidden="true">
                             <path d="M19 12H5M12 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" />
@@ -220,35 +224,27 @@ const handleLogin = async () => {
 
                     <!-- Code mode -->
                     <template v-if="useCodeMode">
-                        <div>
-                            <label for="code" class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                                {{ t('auth.fields.code') }}
-                            </label>
-                            <input id="code" v-model="code" type="text" inputmode="numeric" pattern="[0-9]{6}"
-                                maxlength="6" required autocomplete="one-time-code" class="w-full rounded-lg border border-gray-300 bg-white px-3
-                       py-2 text-center text-lg tracking-widest text-gray-900
-                       placeholder-gray-400
-                       focus:border-primary-500 focus:outline-none focus:ring-2
-                       focus:ring-primary-500/20
-                       dark:border-gray-700 dark:bg-gray-800 dark:text-white
-                       dark:placeholder-gray-500" :placeholder="t('auth.fields.codePlaceholder')" />
-                            <p v-if="codeSent" class="mt-1.5 text-xs text-green-600 dark:text-green-400">
-                                {{ t('auth.login.codeSent', { identifier }) }}
-                            </p>
-                        </div>
+                        <AppFormField :label="t('auth.fields.code')" for="code">
+                            <AppCodeInput id="code" v-model="code" :placeholder="t('auth.fields.codePlaceholder')" />
+                        </AppFormField>
+
+                        <p v-if="codeSent" class="text-xs text-green-600 dark:text-green-400">
+                            {{ t('auth.login.codeSent', { identifier }) }}
+                        </p>
 
                         <div class="flex items-center justify-between text-xs">
-                            <button type="button" :disabled="isSendingCode" class="text-primary-600 hover:text-primary-700
-                       disabled:opacity-50 dark:text-primary-400
-                       dark:hover:text-primary-300" @click="handleRequestCode">
+                            <button type="button" :disabled="isSendingCode"
+                                class="text-primary-600 hover:text-primary-700 disabled:opacity-50 dark:text-primary-400 dark:hover:text-primary-300"
+                                @click="handleRequestCode">
                                 {{
                                     isSendingCode
                                         ? t('auth.login.resending')
                                         : t('auth.login.resendCode')
                                 }}
                             </button>
-                            <button type="button" class="text-gray-500 hover:text-gray-700
-                       dark:text-gray-400 dark:hover:text-gray-200" @click="useCodeMode = false">
+                            <button type="button"
+                                class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+                                @click="useCodeMode = false">
                                 {{ t('auth.login.usePassword') }}
                             </button>
                         </div>
@@ -256,25 +252,13 @@ const handleLogin = async () => {
 
                     <!-- Password mode -->
                     <template v-else>
-                        <div>
-                            <label for="password"
-                                class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                                {{ t('auth.fields.password') }}
-                            </label>
-                            <input id="password" v-model="password" type="password" required
-                                autocomplete="current-password" autofocus class="w-full rounded-lg border border-gray-300 bg-white px-3
-                       py-2 text-sm text-gray-900 placeholder-gray-400
-                       focus:border-primary-500 focus:outline-none focus:ring-2
-                       focus:ring-primary-500/20
-                       dark:border-gray-700 dark:bg-gray-800 dark:text-white
-                       dark:placeholder-gray-500" :placeholder="t('auth.fields.passwordPlaceholder')" />
-                        </div>
+                        <AppFormField :label="t('auth.fields.password')" for="password">
+                            <AppPasswordInput id="password" v-model="password" autocomplete="current-password"
+                                :placeholder="t('auth.fields.passwordPlaceholder')" required />
+                        </AppFormField>
 
-                        <button v-if="canRequestCode" type="button" :disabled="isSendingCode" class="w-full rounded-lg border border-gray-300 bg-white px-4 py-2
-                     text-sm font-medium text-gray-700 transition-colors
-                     hover:bg-gray-50 disabled:opacity-50
-                     dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200
-                     dark:hover:bg-gray-700" @click="handleRequestCode">
+                        <button v-if="canRequestCode" type="button" :disabled="isSendingCode"
+                            class="btn-secondary w-full" @click="handleRequestCode">
                             {{
                                 isSendingCode
                                     ? t('auth.login.sendingCode')
@@ -283,12 +267,7 @@ const handleLogin = async () => {
                         </button>
                     </template>
 
-                    <button type="submit" :disabled="isSubmitting" class="w-full rounded-lg bg-primary-600 px-4 py-2.5 text-sm
-                   font-semibold text-white transition-colors hover:bg-primary-700
-                   focus:outline-none focus-visible:ring-2
-                   focus-visible:ring-primary-500 focus-visible:ring-offset-2
-                   disabled:cursor-not-allowed disabled:opacity-60
-                   dark:focus-visible:ring-offset-gray-900">
+                    <button type="submit" :disabled="isSubmitting" class="btn-primary w-full">
                         <span v-if="isSubmitting">{{ t('auth.login.submitting') }}</span>
                         <span v-else>
                             {{
@@ -309,5 +288,8 @@ const handleLogin = async () => {
                 </div>
             </div>
         </div>
+
+        <!-- Toast -->
+        <AppToast :message="toastMessage" :type="toastType" @dismiss="toastMessage = null" />
     </div>
 </template>
