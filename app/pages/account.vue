@@ -1,4 +1,3 @@
-<!-- app/pages/account.vue -->
 <script setup lang="ts">
 import { extractErrorMessage, useApi } from '~/composables/useApi'
 import { normalizePhone } from '~/composables/usePhoneNormalizer'
@@ -13,18 +12,17 @@ const api = useApi()
 const { user, setUser, logout } = useAppPreferences()
 
 // ---------------------------------------------------------------
-// Toast state
+// Toast
 // ---------------------------------------------------------------
 const toastMessage = ref<string | null>(null)
 const toastType = ref<'success' | 'error' | 'info'>('success')
-
 const showToast = (message: string, type: 'success' | 'error' | 'info' = 'success') => {
     toastMessage.value = message
     toastType.value = type
 }
 
 // ---------------------------------------------------------------
-// Confirmation dialog state
+// Confirm dialog
 // ---------------------------------------------------------------
 interface ConfirmRequest {
     title: string
@@ -59,7 +57,7 @@ const handleCancel = () => {
 }
 
 // ---------------------------------------------------------------
-// Refresh user from /auth/me/
+// Refresh user
 // ---------------------------------------------------------------
 const meResponse = await api.get<{
     data: {
@@ -664,90 +662,42 @@ onMounted(loadSessions)
         <!-- ============================================================ -->
         <!-- Profile section                                              -->
         <!-- ============================================================ -->
-        <section class="mb-8">
-            <h2 class="mb-3 text-sm font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
-                {{ t('account.sections.profile') }}
-            </h2>
-
-            <div
-                class="divide-y divide-gray-200 rounded-2xl border border-gray-200 bg-white dark:divide-gray-800 dark:border-gray-800 dark:bg-gray-900">
+        <AppSectionCard :title="t('account.sections.profile')">
+            <div class="divide-y divide-gray-200 dark:divide-gray-800 -m-6">
                 <!-- Username -->
-                <div class="p-6">
-                    <div v-if="editing !== 'username'" class="flex items-start justify-between gap-4">
-                        <div class="min-w-0 flex-1">
-                            <p class="text-sm font-medium text-gray-500 dark:text-gray-400">
-                                {{ t('account.fields.username') }}
-                            </p>
-                            <p class="mt-1 truncate text-base font-semibold text-gray-900 dark:text-white">
-                                {{ user?.name || t('account.fields.notSet') }}
-                            </p>
-                        </div>
-                        <button type="button" class="btn-secondary shrink-0" @click="startEditUsername">
-                            {{ t('account.actions.change') }}
-                        </button>
-                    </div>
-
-                    <form v-else class="space-y-3" @submit.prevent="saveUsername">
-                        <div class="flex items-center justify-between">
-                            <label for="new-username" class="text-sm font-medium text-gray-700 dark:text-gray-300">
-                                {{ t('account.username.newUsername') }}
-                            </label>
-                            <button type="button" class="btn-secondary text-xs" @click="cancelEdit">
-                                {{ t('account.actions.cancel') }}
-                            </button>
-                        </div>
-                        <input id="new-username" v-model="newUsername" type="text" required class="input-field"
-                            :placeholder="t('account.username.placeholder')" />
+                <AppAccountField :label="t('account.fields.username')" :value="user?.name ?? null"
+                    :not-set-label="t('account.fields.notSet')" :editing="editing === 'username'" :removable="false"
+                    @edit="startEditUsername" @cancel="cancelEdit">
+                    <form class="space-y-3" @submit.prevent="saveUsername">
+                        <AppFormField>
+                            <input v-model="newUsername" type="text" required class="input-field"
+                                :placeholder="t('account.username.placeholder')" />
+                        </AppFormField>
                         <button type="submit" :disabled="isSavingUsername" class="btn-primary">
                             {{ isSavingUsername ? t('account.actions.verifying') : t('account.actions.save') }}
                         </button>
                     </form>
-                </div>
+                </AppAccountField>
 
                 <!-- Email -->
-                <div class="p-6">
-                    <div v-if="editing !== 'email' && editing !== 'removeEmail'"
-                        class="flex items-start justify-between gap-4">
-                        <div class="min-w-0 flex-1">
-                            <p class="text-sm font-medium text-gray-500 dark:text-gray-400">
-                                {{ t('account.fields.email') }}
-                            </p>
-                            <p class="mt-1 truncate text-base font-semibold text-gray-900 dark:text-white">
-                                {{ user?.email || t('account.fields.notSet') }}
-                            </p>
-                        </div>
-                        <div class="flex shrink-0 gap-2">
-                            <button type="button" class="btn-secondary" @click="startEditEmail">
-                                {{ t('account.actions.change') }}
-                            </button>
-                            <button v-if="user?.email" type="button" class="btn-danger-outline"
-                                @click="startRemoveEmail">
-                                {{ t('account.actions.remove') }}
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Change email form -->
-                    <div v-if="editing === 'email'" class="space-y-3">
-                        <div class="flex items-center justify-between">
-                            <label for="new-email" class="text-sm font-medium text-gray-700 dark:text-gray-300">
-                                {{ t('account.email.newEmail') }}
-                            </label>
-                            <button type="button" class="btn-secondary text-xs" @click="cancelEdit">
-                                {{ t('account.actions.cancel') }}
-                            </button>
-                        </div>
-                        <input id="new-email" v-model="newEmail" type="email" required class="input-field"
-                            :placeholder="t('account.email.placeholder')" />
+                <AppAccountField :label="t('account.fields.email')" :value="user?.email ?? null"
+                    :not-set-label="t('account.fields.notSet')" :editing="editing === 'email'"
+                    :removing="editing === 'removeEmail'" @edit="startEditEmail" @remove="startRemoveEmail"
+                    @cancel="cancelEdit">
+                    <!-- Edit form (change email) -->
+                    <div class="space-y-3">
+                        <AppFormField>
+                            <input v-model="newEmail" type="email" required class="input-field"
+                                :placeholder="t('account.email.placeholder')" />
+                        </AppFormField>
                         <button v-if="!emailCodeSent" type="button" :disabled="isSendingEmailCode" class="btn-primary"
                             @click="requestEmailCode">
                             {{ isSendingEmailCode ? t('account.actions.sendingCode') : t('account.actions.sendCode') }}
                         </button>
                         <template v-else>
-                            <input v-model="emailCode" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6"
-                                required autocomplete="one-time-code"
-                                class="input-field text-center text-lg tracking-widest"
-                                :placeholder="t('account.email.codePlaceholder')" />
+                            <AppFormField>
+                                <AppCodeInput v-model="emailCode" :placeholder="t('account.email.codePlaceholder')" />
+                            </AppFormField>
                             <button type="button" :disabled="isConfirmingEmail" class="btn-primary"
                                 @click="confirmEmailChange">
                                 {{ isConfirmingEmail ? t('account.actions.verifying') : t('account.actions.verify') }}
@@ -755,88 +705,50 @@ onMounted(loadSessions)
                         </template>
                     </div>
 
-                    <!-- Remove email form -->
-                    <div v-if="editing === 'removeEmail'" class="space-y-3">
-                        <div class="flex items-center justify-between">
-                            <p class="text-sm font-medium text-gray-700 dark:text-gray-300">
-                                {{ t('account.email.removeTitle') }}: <strong>{{ user?.email }}</strong>
-                            </p>
-                            <button type="button" class="btn-secondary text-xs" @click="cancelEdit">
-                                {{ t('account.actions.cancel') }}
+                    <!-- Remove form (remove email) -->
+                    <template #remove>
+                        <div class="space-y-3">
+                            <button v-if="!removeEmailCodeSent" type="button" :disabled="isSendingRemoveEmailCode"
+                                class="btn-danger" @click="requestRemoveEmailCode">
+                                {{ isSendingRemoveEmailCode ? t('account.actions.sendingCode') :
+                                    t('account.actions.sendCode') }}
                             </button>
+                            <template v-else>
+                                <AppCodeInput v-model="removeEmailCode"
+                                    :placeholder="t('account.email.codePlaceholder')" />
+                                <button type="button" :disabled="isConfirmingRemoveEmail" class="btn-danger"
+                                    @click="confirmRemoveEmail">
+                                    {{ isConfirmingRemoveEmail ? t('account.actions.verifying') :
+                                        t('account.actions.removeEmail') }}
+                                </button>
+                            </template>
                         </div>
-                        <button v-if="!removeEmailCodeSent" type="button" :disabled="isSendingRemoveEmailCode"
-                            class="btn-danger" @click="requestRemoveEmailCode">
-                            {{ isSendingRemoveEmailCode ? t('account.actions.sendingCode') :
-                                t('account.actions.sendCode') }}
-                        </button>
-                        <template v-else>
-                            <input v-model="removeEmailCode" type="text" inputmode="numeric" pattern="[0-9]{6}"
-                                maxlength="6" required autocomplete="one-time-code"
-                                class="input-field text-center text-lg tracking-widest"
-                                :placeholder="t('account.email.codePlaceholder')" />
-                            <button type="button" :disabled="isConfirmingRemoveEmail" class="btn-danger"
-                                @click="confirmRemoveEmail">
-                                {{ isConfirmingRemoveEmail ? t('account.actions.verifying') :
-                                    t('account.actions.removeEmail') }}
-                            </button>
-                        </template>
-                    </div>
-                </div>
+                    </template>
+                </AppAccountField>
 
                 <!-- Phone -->
-                <div class="p-6">
-                    <div v-if="editing !== 'phone' && editing !== 'removePhone'"
-                        class="flex items-start justify-between gap-4">
-                        <div class="min-w-0 flex-1">
-                            <p class="text-sm font-medium text-gray-500 dark:text-gray-400">
-                                {{ t('account.fields.phone') }}
-                            </p>
-                            <p class="mt-1 truncate text-base font-semibold text-gray-900 dark:text-white">
-                                {{ user?.phone || t('account.fields.notSet') }}
-                            </p>
-                        </div>
-                        <div class="flex shrink-0 gap-2">
-                            <button type="button" class="btn-secondary" @click="startEditPhone">
-                                {{ t('account.actions.change') }}
-                            </button>
-                            <button v-if="user?.phone" type="button" class="btn-danger-outline"
-                                @click="startRemovePhone">
-                                {{ t('account.actions.remove') }}
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Change phone form -->
-                    <div v-if="editing === 'phone'" class="space-y-3">
-                        <div class="flex items-center justify-between">
-                            <label for="new-phone" class="text-sm font-medium text-gray-700 dark:text-gray-300">
-                                {{ t('account.phone.newPhone') }}
-                            </label>
-                            <button type="button" class="btn-secondary text-xs" @click="cancelEdit">
-                                {{ t('account.actions.cancel') }}
-                            </button>
-                        </div>
-                        <input id="new-phone" v-model="newPhone" type="tel" required inputmode="tel" class="input-field"
-                            :placeholder="t('account.phone.placeholder')" />
-                        <p class="text-xs text-gray-500 dark:text-gray-400">
-                            {{ t('account.phone.hint') }}
-                        </p>
+                <AppAccountField :label="t('account.fields.phone')" :value="user?.phone ?? null"
+                    :not-set-label="t('account.fields.notSet')" :editing="editing === 'phone'"
+                    :removing="editing === 'removePhone'" @edit="startEditPhone" @remove="startRemovePhone"
+                    @cancel="cancelEdit">
+                    <!-- Edit form (change phone) -->
+                    <div class="space-y-3">
+                        <AppFormField :hint="t('account.phone.hint')"
+                            :error="newPhone && !phoneValid ? t('account.errors.phoneInvalid') : null">
+                            <input v-model="newPhone" type="tel" required inputmode="tel" class="input-field"
+                                :placeholder="t('account.phone.placeholder')" />
+                        </AppFormField>
                         <p v-if="newPhone && phoneValid" class="text-xs text-green-600 dark:text-green-400">
                             {{ normalizedPhone }}
-                        </p>
-                        <p v-else-if="newPhone && !phoneValid" class="text-xs text-red-600 dark:text-red-400">
-                            {{ t('account.errors.phoneInvalid') }}
                         </p>
                         <button v-if="!phoneCodeSent" type="button" :disabled="isSendingPhoneCode || !phoneValid"
                             class="btn-primary" @click="requestPhoneCode">
                             {{ isSendingPhoneCode ? t('account.actions.sendingCode') : t('account.actions.sendCode') }}
                         </button>
                         <template v-else>
-                            <input v-model="phoneCode" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6"
-                                required autocomplete="one-time-code"
-                                class="input-field text-center text-lg tracking-widest"
-                                :placeholder="t('account.phone.codePlaceholder')" />
+                            <AppFormField>
+                                <AppCodeInput v-model="phoneCode" :placeholder="t('account.phone.codePlaceholder')" />
+                            </AppFormField>
                             <button type="button" :disabled="isConfirmingPhone" class="btn-primary"
                                 @click="confirmPhoneChange">
                                 {{ isConfirmingPhone ? t('account.actions.verifying') : t('account.actions.verify') }}
@@ -844,146 +756,103 @@ onMounted(loadSessions)
                         </template>
                     </div>
 
-                    <!-- Remove phone form -->
-                    <div v-if="editing === 'removePhone'" class="space-y-3">
-                        <div class="flex items-center justify-between">
-                            <p class="text-sm font-medium text-gray-700 dark:text-gray-300">
-                                {{ t('account.phone.removeTitle') }}: <strong>{{ user?.phone }}</strong>
-                            </p>
-                            <button type="button" class="btn-secondary text-xs" @click="cancelEdit">
-                                {{ t('account.actions.cancel') }}
+                    <!-- Remove form (remove phone) -->
+                    <template #remove>
+                        <div class="space-y-3">
+                            <button v-if="!removePhoneCodeSent" type="button" :disabled="isSendingRemovePhoneCode"
+                                class="btn-danger" @click="requestRemovePhoneCode">
+                                {{ isSendingRemovePhoneCode ? t('account.actions.sendingCode') :
+                                    t('account.actions.sendCode') }}
                             </button>
+                            <template v-else>
+                                <AppCodeInput v-model="removePhoneCode"
+                                    :placeholder="t('account.phone.codePlaceholder')" />
+                                <button type="button" :disabled="isConfirmingRemovePhone" class="btn-danger"
+                                    @click="confirmRemovePhone">
+                                    {{ isConfirmingRemovePhone ? t('account.actions.verifying') :
+                                        t('account.actions.removePhone') }}
+                                </button>
+                            </template>
                         </div>
-                        <button v-if="!removePhoneCodeSent" type="button" :disabled="isSendingRemovePhoneCode"
-                            class="btn-danger" @click="requestRemovePhoneCode">
-                            {{ isSendingRemovePhoneCode ? t('account.actions.sendingCode') :
-                                t('account.actions.sendCode') }}
-                        </button>
-                        <template v-else>
-                            <input v-model="removePhoneCode" type="text" inputmode="numeric" pattern="[0-9]{6}"
-                                maxlength="6" required autocomplete="one-time-code"
-                                class="input-field text-center text-lg tracking-widest"
-                                :placeholder="t('account.phone.codePlaceholder')" />
-                            <button type="button" :disabled="isConfirmingRemovePhone" class="btn-danger"
-                                @click="confirmRemovePhone">
-                                {{ isConfirmingRemovePhone ? t('account.actions.verifying') :
-                                    t('account.actions.removePhone') }}
-                            </button>
-                        </template>
-                    </div>
-                </div>
+                    </template>
+                </AppAccountField>
             </div>
-        </section>
+        </AppSectionCard>
 
         <!-- ============================================================ -->
         <!-- Security section                                             -->
         <!-- ============================================================ -->
-        <section class="mb-8">
-            <h2 class="mb-3 text-sm font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
-                {{ t('account.sections.security') }}
-            </h2>
+        <AppSectionCard :title="t('account.sections.security')">
+            <div v-if="editing !== 'password'">
+                <button type="button" class="btn-secondary inline-flex items-center gap-2" @click="startEditPassword">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        aria-hidden="true">
+                        <rect x="3" y="11" width="18" height="11" rx="2" />
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke-linecap="round" />
+                    </svg>
+                    {{ t('account.actions.changePassword') }}
+                </button>
+            </div>
 
-            <div class="rounded-2xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
-                <div v-if="editing !== 'password'">
-                    <button type="button" class="btn-secondary inline-flex items-center gap-2"
-                        @click="startEditPassword">
-                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            aria-hidden="true">
-                            <rect x="3" y="11" width="18" height="11" rx="2" />
-                            <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke-linecap="round" />
-                        </svg>
-                        {{ t('account.actions.changePassword') }}
+            <form v-else class="space-y-3" @submit.prevent="changePassword">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-medium text-gray-700 dark:text-gray-300">
+                        {{ t('account.password.title') }}
+                    </h3>
+                    <button type="button" class="btn-secondary text-xs" @click="cancelEdit">
+                        {{ t('account.actions.cancel') }}
                     </button>
                 </div>
-
-                <form v-else class="space-y-3" @submit.prevent="changePassword">
-                    <div class="flex items-center justify-between">
-                        <h3 class="text-sm font-medium text-gray-700 dark:text-gray-300">
-                            {{ t('account.password.title') }}
-                        </h3>
-                        <button type="button" class="btn-secondary text-xs" @click="cancelEdit">
-                            {{ t('account.actions.cancel') }}
-                        </button>
-                    </div>
-                    <div>
-                        <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                            {{ t('account.password.current') }}
-                        </label>
-                        <input v-model="currentPassword" type="password" required autocomplete="current-password"
-                            class="input-field" :placeholder="t('account.password.currentPlaceholder')" />
-                    </div>
-                    <div>
-                        <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                            {{ t('account.password.new') }}
-                        </label>
-                        <input v-model="newPassword" type="password" required minlength="8" autocomplete="new-password"
-                            class="input-field" :placeholder="t('account.password.newPlaceholder')" />
-                    </div>
-                    <div>
-                        <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                            {{ t('account.password.confirm') }}
-                        </label>
-                        <input v-model="newPasswordConfirm" type="password" required minlength="8"
-                            autocomplete="new-password" class="input-field"
-                            :placeholder="t('account.password.confirmPlaceholder')" />
-                        <p v-if="newPasswordConfirm && !passwordsMatch"
-                            class="mt-1.5 text-xs text-red-600 dark:text-red-400">
-                            {{ t('account.errors.passwordMismatch') }}
-                        </p>
-                    </div>
-                    <button type="submit" :disabled="isChangingPassword || !passwordValid" class="btn-primary">
-                        {{ isChangingPassword ? t('account.actions.verifying') : t('account.password.submit') }}
-                    </button>
-                </form>
-            </div>
-        </section>
+                <AppFormField :label="t('account.password.current')">
+                    <input v-model="currentPassword" type="password" required autocomplete="current-password"
+                        class="input-field" :placeholder="t('account.password.currentPlaceholder')" />
+                </AppFormField>
+                <AppFormField :label="t('account.password.new')">
+                    <input v-model="newPassword" type="password" required minlength="8" autocomplete="new-password"
+                        class="input-field" :placeholder="t('account.password.newPlaceholder')" />
+                </AppFormField>
+                <AppFormField :label="t('account.password.confirm')"
+                    :error="newPasswordConfirm && !passwordsMatch ? t('account.errors.passwordMismatch') : null">
+                    <input v-model="newPasswordConfirm" type="password" required minlength="8"
+                        autocomplete="new-password" class="input-field"
+                        :placeholder="t('account.password.confirmPlaceholder')" />
+                </AppFormField>
+                <button type="submit" :disabled="isChangingPassword || !passwordValid" class="btn-primary">
+                    {{ isChangingPassword ? t('account.actions.verifying') : t('account.password.submit') }}
+                </button>
+            </form>
+        </AppSectionCard>
 
         <!-- ============================================================ -->
         <!-- Sessions section                                             -->
         <!-- ============================================================ -->
-        <section class="mb-8">
-            <h2 class="mb-3 text-sm font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
-                {{ t('account.sections.sessions') }}
-            </h2>
-
-            <div
-                class="overflow-hidden rounded-2xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
-                <div v-if="isLoadingSessions" class="p-6 text-center text-sm text-gray-500">...</div>
-                <div v-else-if="sessions.length === 0" class="p-6 text-center text-sm text-gray-500 dark:text-gray-400">
-                    {{ t('account.sessions.empty') }}
-                </div>
-                <ul v-else class="divide-y divide-gray-200 dark:divide-gray-800">
-                    <li v-for="session in sessions" :key="session.jti"
-                        class="flex items-center justify-between gap-4 p-4">
-                        <div class="min-w-0 flex-1">
-                            <p class="truncate text-sm font-medium text-gray-900 dark:text-white">{{ session.jti }}</p>
-                            <p class="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
-                                {{ t('account.sessions.createdAt') }}: {{ new Date(session.created_at).toLocaleString()
-                                }}
-                                · {{ t('account.sessions.expiresAt') }}: {{ new
-                                    Date(session.expires_at).toLocaleString() }}
-                            </p>
-                        </div>
-                        <button type="button" :disabled="revokingJti === session.jti"
-                            class="btn-danger-outline shrink-0 text-xs" @click="revokeSession(session.jti)">
-                            {{ revokingJti === session.jti ? t('account.actions.revoking') : t('account.actions.revoke')
-                            }}
-                        </button>
-                    </li>
-                </ul>
+        <AppSectionCard :title="t('account.sections.sessions')" :padded="false">
+            <div v-if="isLoadingSessions" class="p-6 text-center text-sm text-gray-500">...</div>
+            <div v-else-if="sessions.length === 0" class="p-6 text-center text-sm text-gray-500 dark:text-gray-400">
+                {{ t('account.sessions.empty') }}
             </div>
-        </section>
+            <ul v-else class="divide-y divide-gray-200 dark:divide-gray-800">
+                <li v-for="session in sessions" :key="session.jti" class="flex items-center justify-between gap-4 p-4">
+                    <div class="min-w-0 flex-1">
+                        <p class="truncate text-sm font-medium text-gray-900 dark:text-white">{{ session.jti }}</p>
+                        <p class="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
+                            {{ t('account.sessions.createdAt') }}: {{ new Date(session.created_at).toLocaleString() }}
+                            · {{ t('account.sessions.expiresAt') }}: {{ new Date(session.expires_at).toLocaleString() }}
+                        </p>
+                    </div>
+                    <button type="button" :disabled="revokingJti === session.jti"
+                        class="btn-danger-outline shrink-0 text-xs" @click="revokeSession(session.jti)">
+                        {{ revokingJti === session.jti ? t('account.actions.revoking') : t('account.actions.revoke') }}
+                    </button>
+                </li>
+            </ul>
+        </AppSectionCard>
 
         <!-- ============================================================ -->
         <!-- Danger zone                                                  -->
         <!-- ============================================================ -->
-        <section>
-            <h2 class="mb-3 text-sm font-semibold uppercase tracking-wider text-red-600 dark:text-red-400">
-                {{ t('account.sections.danger') }}
-            </h2>
-
-            <div
-                class="space-y-4 rounded-2xl border border-red-200 bg-red-50/50 p-6 dark:border-red-900/50 dark:bg-red-900/10">
+        <AppSectionCard :title="t('account.sections.danger')" variant="danger">
+            <div class="space-y-4">
                 <div class="flex flex-col gap-2 sm:flex-row">
                     <button type="button" class="btn-secondary" @click="logout">
                         {{ t('account.actions.signOut') }}
@@ -1012,27 +881,21 @@ onMounted(loadSessions)
                         <p class="text-sm text-red-700 dark:text-red-400">
                             {{ t('account.deactivate.description') }}
                         </p>
-                        <div>
-                            <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                                {{ t('account.deactivate.password') }}
-                            </label>
+                        <AppFormField :label="t('account.deactivate.password')">
                             <input v-model="deactivatePassword" type="password" required autocomplete="current-password"
                                 class="input-field" :placeholder="t('account.deactivate.passwordPlaceholder')" />
-                        </div>
-                        <div>
-                            <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                                {{ t('account.deactivate.reason') }}
-                            </label>
+                        </AppFormField>
+                        <AppFormField :label="t('account.deactivate.reason')">
                             <textarea v-model="deactivateReason" rows="2" class="input-field"
                                 :placeholder="t('account.deactivate.reasonPlaceholder')" />
-                        </div>
+                        </AppFormField>
                         <button type="submit" :disabled="isDeactivating" class="btn-danger">
                             {{ isDeactivating ? t('account.actions.deactivating') : t('account.actions.deactivate') }}
                         </button>
                     </form>
                 </div>
             </div>
-        </section>
+        </AppSectionCard>
 
         <!-- ============================================================ -->
         <!-- Confirmation dialog                                          -->
