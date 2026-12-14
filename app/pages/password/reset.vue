@@ -1,4 +1,3 @@
-<!-- app/pages/password/reset.vue -->
 <script setup lang="ts">
 import { extractErrorMessage, useApi } from '~/composables/useApi'
 

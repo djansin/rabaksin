@@ -1,4 +1,3 @@
-<!-- app/app.vue -->
 <script setup lang="ts">
 const { locale, locales } = useI18n()
 const direction = computed(

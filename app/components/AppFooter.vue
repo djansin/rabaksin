@@ -1,4 +1,3 @@
-<!-- app/components/AppFooter.vue -->
 <script setup lang="ts">
 import { useAppPreferences } from '~/composables/useAppPreferences'
 
