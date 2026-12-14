@@ -188,7 +188,7 @@ const themeIcon = computed(() => {
                                 </span>
                                 <span class="hidden text-sm font-medium text-gray-900
                          dark:text-gray-100 sm:inline">
-                                    {{ user?.name }}
+                                    {{ truncate(user?.name) }}
                                 </span>
                             </button>
                         </template>
