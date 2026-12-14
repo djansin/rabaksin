@@ -177,7 +177,12 @@
             "signOut": "Sign out",
             "signOutAll": "Sign out from all devices",
             "revoke": "Revoke session",
-            "revoking": "Revoking..."
+            "revoking": "Revoking...",
+            "remove": "Remove",
+            "removeEmail": "Remove email",
+            "removePhone": "Remove phone",
+            "deactivate": "Deactivate account",
+            "deactivating": "Deactivating..."
         },
         "username": {
             "title": "Change username",
@@ -192,7 +197,10 @@
             "codeSent": "A verification code has been sent to {email}.",
             "code": "Verification code",
             "codePlaceholder": "6 digits",
-            "success": "Email changed successfully."
+            "success": "Email changed successfully.",
+            "removeTitle": "Remove email",
+            "removeCodeSent": "A verification code has been sent to {email}.",
+            "removeSuccess": "Email removed successfully."
         },
         "phone": {
             "title": "Change phone number",
@@ -202,7 +210,10 @@
             "code": "Verification code",
             "codePlaceholder": "6 digits",
             "success": "Phone number changed successfully.",
-            "hint": "Enter the number in local (09...) or international (+98...) format."
+            "hint": "Enter the number in local (09...) or international (+98...) format.",
+            "removeTitle": "Remove phone number",
+            "removeCodeSent": "A verification code has been sent to {phone}.",
+            "removeSuccess": "Phone number removed successfully."
         },
         "password": {
             "title": "Change password",
@@ -214,6 +225,30 @@
             "confirmPlaceholder": "Re-enter the new password",
             "submit": "Change password",
             "success": "Password changed successfully."
+        },
+        "deactivate": {
+            "title": "Deactivate account",
+            "description": "Deactivating your account revokes all active sessions and prevents you from signing in. An administrator can reactivate it later.",
+            "password": "Current password",
+            "passwordPlaceholder": "Enter your current password",
+            "reason": "Reason (optional)",
+            "reasonPlaceholder": "Why are you deactivating your account?",
+            "confirm": "Are you sure you want to deactivate your account? This action cannot be undone.",
+            "success": "Your account has been deactivated."
+        },
+        "confirm": {
+            "revokeSession": {
+                "title": "Revoke session",
+                "message": "Are you sure you want to revoke this session? You will be signed out on that device."
+            },
+            "signOutAll": {
+                "title": "Sign out from all devices",
+                "message": "Are you sure you want to sign out from all devices? You will need to sign in again."
+            },
+            "deactivate": {
+                "title": "Deactivate account",
+                "message": "Are you sure you want to deactivate your account? This action cannot be undone."
+            }
         },
         "sessions": {
             "current": "Current session",
@@ -236,7 +271,10 @@
             "passwordMismatch": "Password and confirmation do not match.",
             "passwordTooShort": "Password must be at least 8 characters.",
             "unexpected": "An unexpected error occurred. Please try again.",
-            "phoneInvalid": "Invalid phone number."
+            "phoneInvalid": "Invalid phone number.",
+            "deactivatePasswordRequired": "Please enter your current password.",
+            "noContact": "No email to remove.",
+            "noPhone": "No phone number to remove."
         }
     }
 }
