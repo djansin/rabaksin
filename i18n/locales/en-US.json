@@ -67,11 +67,38 @@
             "password": "Password",
             "passwordPlaceholder": "Enter your password",
             "code": "Verification code",
-            "codePlaceholder": "6 digits"
+            "codePlaceholder": "6 digits",
+            "newPassword": "New password",
+            "newPasswordPlaceholder": "At least 8 characters",
+            "newPasswordConfirm": "Confirm new password",
+            "newPasswordConfirmPlaceholder": "Re-enter the new password"
         },
         "errors": {
             "identifierRequired": "Please enter your login identifier.",
-            "unexpected": "An unexpected error occurred. Please try again."
+            "unexpected": "An unexpected error occurred. Please try again.",
+            "passwordMismatch": "Password and confirmation do not match.",
+            "passwordTooShort": "Password must be at least 8 characters.",
+            "codeRequired": "Please enter the verification code."
+        },
+        "passwordReset": {
+            "requestTitle": "Reset password",
+            "requestSubtitle": "Enter your login identifier to receive a verification code",
+            "confirmTitle": "Set a new password",
+            "confirmSubtitle": "Enter the verification code sent to {identifier}",
+            "continue": "Continue",
+            "back": "Back",
+            "submitRequest": "Send code",
+            "submittingRequest": "Sending...",
+            "submitConfirm": "Change password",
+            "submittingConfirm": "Changing...",
+            "codeSent": "A verification code has been sent to {identifier}.",
+            "resendCode": "Resend code",
+            "resending": "Sending...",
+            "changeIdentifier": "Change identifier",
+            "successTitle": "Password changed",
+            "successMessage": "Your password has been changed successfully. You can now sign in.",
+            "goToLogin": "Go to sign in",
+            "backToLogin": "Back to sign in"
         }
     },
     "home": {

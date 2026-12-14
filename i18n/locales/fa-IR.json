@@ -67,11 +67,38 @@
             "password": "رمز عبور",
             "passwordPlaceholder": "رمز خود را وارد کنید",
             "code": "کد تأیید",
-            "codePlaceholder": "۶ رقم"
+            "codePlaceholder": "۶ رقم",
+            "newPassword": "رمز عبور جدید",
+            "newPasswordPlaceholder": "حداقل ۸ کاراکتر",
+            "newPasswordConfirm": "تکرار رمز عبور جدید",
+            "newPasswordConfirmPlaceholder": "رمز عبور جدید را دوباره وارد کنید"
         },
         "errors": {
             "identifierRequired": "لطفاً شناسه ورود را وارد کنید.",
-            "unexpected": "خطای غیرمنتظره‌ای رخ داد. لطفاً دوباره تلاش کنید."
+            "unexpected": "خطای غیرمنتظره‌ای رخ داد. لطفاً دوباره تلاش کنید.",
+            "passwordMismatch": "رمز عبور و تکرار آن مطابقت ندارند.",
+            "passwordTooShort": "رمز عبور باید حداقل ۸ کاراکتر باشد.",
+            "codeRequired": "لطفاً کد تأیید را وارد کنید."
+        },
+        "passwordReset": {
+            "requestTitle": "بازیابی رمز عبور",
+            "requestSubtitle": "شناسه ورود خود را وارد کنید تا کد تأیید دریافت کنید",
+            "confirmTitle": "تعیین رمز جدید",
+            "confirmSubtitle": "کد تأیید ارسال‌شده به {identifier} را وارد کنید",
+            "continue": "ادامه",
+            "back": "بازگشت",
+            "submitRequest": "ارسال کد",
+            "submittingRequest": "در حال ارسال...",
+            "submitConfirm": "تغییر رمز",
+            "submittingConfirm": "در حال تغییر...",
+            "codeSent": "کد تأیید به {identifier} ارسال شد.",
+            "resendCode": "ارسال مجدد کد",
+            "resending": "در حال ارسال...",
+            "changeIdentifier": "تغییر شناسه",
+            "successTitle": "رمز عبور تغییر کرد",
+            "successMessage": "رمز عبور شما با موفقیت تغییر کرد. اکنون می‌توانید وارد شوید.",
+            "goToLogin": "رفتن به صفحه ورود",
+            "backToLogin": "بازگشت به ورود"
         }
     },
     "home": {
