@@ -149,5 +149,94 @@
             "title": "Ready to get started?",
             "subtitle": "Create your account now and enjoy all the features."
         }
+    },
+    "account": {
+        "title": "Account",
+        "subtitle": "Manage your profile, security, and sessions",
+        "fields": {
+            "username": "Username",
+            "email": "Email",
+            "phone": "Phone number",
+            "notSet": "Not set"
+        },
+        "sections": {
+            "profile": "Profile",
+            "security": "Security",
+            "sessions": "Active sessions",
+            "danger": "Danger zone"
+        },
+        "actions": {
+            "change": "Change",
+            "save": "Save",
+            "cancel": "Cancel",
+            "sendCode": "Send code",
+            "sendingCode": "Sending...",
+            "verify": "Verify & save",
+            "verifying": "Verifying...",
+            "changePassword": "Change password",
+            "signOut": "Sign out",
+            "signOutAll": "Sign out from all devices",
+            "revoke": "Revoke session",
+            "revoking": "Revoking..."
+        },
+        "username": {
+            "title": "Change username",
+            "newUsername": "New username",
+            "placeholder": "Enter a new username",
+            "success": "Username changed successfully."
+        },
+        "email": {
+            "title": "Change email",
+            "newEmail": "New email",
+            "placeholder": "Enter a new email",
+            "codeSent": "A verification code has been sent to {email}.",
+            "code": "Verification code",
+            "codePlaceholder": "6 digits",
+            "success": "Email changed successfully."
+        },
+        "phone": {
+            "title": "Change phone number",
+            "newPhone": "New phone number",
+            "placeholder": "e.g. 09123456789 or +989123456789",
+            "codeSent": "A verification code has been sent to {phone}.",
+            "code": "Verification code",
+            "codePlaceholder": "6 digits",
+            "success": "Phone number changed successfully.",
+            "hint": "Enter the number in local (09...) or international (+98...) format."
+        },
+        "password": {
+            "title": "Change password",
+            "current": "Current password",
+            "currentPlaceholder": "Enter your current password",
+            "new": "New password",
+            "newPlaceholder": "At least 8 characters",
+            "confirm": "Confirm new password",
+            "confirmPlaceholder": "Re-enter the new password",
+            "submit": "Change password",
+            "success": "Password changed successfully."
+        },
+        "sessions": {
+            "current": "Current session",
+            "createdAt": "Created",
+            "expiresAt": "Expires",
+            "empty": "No active sessions.",
+            "revokeConfirm": "Are you sure you want to revoke this session?",
+            "revoked": "Session revoked successfully."
+        },
+        "signOut": {
+            "confirm": "Are you sure you want to sign out?",
+            "allConfirm": "Are you sure you want to sign out from all devices?"
+        },
+        "errors": {
+            "usernameRequired": "Please enter a new username.",
+            "emailRequired": "Please enter a new email.",
+            "phoneRequired": "Please enter a new phone number.",
+            "codeRequired": "Please enter the verification code.",
+            "passwordRequired": "Please enter a new password.",
+            "passwordMismatch": "Password and confirmation do not match.",
+            "passwordTooShort": "Password must be at least 8 characters.",
+            "unexpected": "An unexpected error occurred. Please try again.",
+            "phoneInvalid": "Invalid phone number."
+        }
     }
 }

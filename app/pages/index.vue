@@ -2,11 +2,10 @@
 definePageMeta({ layout: 'default' })
 
 const { t } = useI18n()
-const router = useRouter()
 const { isAuthenticated } = useAppPreferences()
 
 // ---------------------------------------------------------------
-// Features and stats for the home page
+// Features
 // ---------------------------------------------------------------
 const features = computed(() => [
     {
@@ -42,7 +41,7 @@ const features = computed(() => [
 ])
 
 // ---------------------------------------------------------------
-// Stats for the home page
+// Stats
 // ---------------------------------------------------------------
 const stats = computed(() => [
     { value: '10K+', label: t('home.stats.users') },
@@ -52,9 +51,11 @@ const stats = computed(() => [
 ])
 
 // ---------------------------------------------------------------
-// CTA button target and label based on authentication state
+// CTA
 // ---------------------------------------------------------------
-const ctaTarget = computed(() => (isAuthenticated.value ? '/dashboard' : '/login'))
+const ctaTarget = computed(() =>
+    isAuthenticated.value ? '/dashboard' : '/login'
+)
 const ctaLabel = computed(() =>
     isAuthenticated.value ? t('home.hero.ctaDashboard') : t('home.hero.ctaStart')
 )
@@ -212,11 +213,12 @@ const ctaLabel = computed(() =>
         <!-- Stats                                                        -->
         <!-- ============================================================ -->
         <section class="border-y border-gray-200 bg-gray-50 px-4 py-16
-                    dark:border-gray-800 dark:bg-gray-900/50 sm:px-6 lg:px-8">
+             dark:border-gray-800 dark:bg-gray-900/50 sm:px-6 lg:px-8">
             <div class="mx-auto max-w-7xl">
                 <div class="grid grid-cols-2 gap-8 sm:grid-cols-4">
                     <div v-for="stat in stats" :key="stat.label" class="text-center">
-                        <p class="text-3xl font-extrabold text-primary-600 sm:text-4xl dark:text-primary-400">
+                        <p class="text-3xl font-extrabold text-primary-600 sm:text-4xl
+                     dark:text-primary-400">
                             {{ stat.value }}
                         </p>
                         <p class="mt-1 text-sm font-medium text-gray-600 dark:text-gray-400">

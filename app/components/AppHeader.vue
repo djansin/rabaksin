@@ -17,10 +17,10 @@ const {
     t,
 } = useAppPreferences()
 
-// Watch for changes in the 'open' prop to toggle body scroll
+// Mobile menu open state
 const mobileOpen = ref(false)
 
-// Compute the appropriate icon for the current theme preference
+// Theme icon based on current preference
 const themeIcon = computed(() => {
     if (colorMode.preference === 'dark') return 'moon'
     if (colorMode.preference === 'light') return 'sun'

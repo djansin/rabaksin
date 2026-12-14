@@ -4,6 +4,13 @@ interface AuthUser {
     email?: string | null
 }
 
+interface AuthUser {
+    name: string
+    pk?: number
+    email?: string | null
+    phone?: string | null
+}
+
 export const useAppPreferences = () => {
     const colorMode = useColorMode()
     const { locale, locales, setLocale, t } = useI18n()

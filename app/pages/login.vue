@@ -133,6 +133,7 @@ const handleLogin = async () => {
                 name: data.data.user.username,
                 pk: data.data.user.pk,
                 email: data.data.user.email,
+                phone: data.data.user.phone,
             })
             saveTokens(data.data.access, data.data.refresh)
             await router.push('/dashboard')
