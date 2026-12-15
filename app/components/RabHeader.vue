@@ -51,7 +51,7 @@ const themeIcon = computed(() => {
                     </svg>
                 </button>
 
-                <AppLogo />
+                <RabLogo />
             </div>
 
             <!-- ============================================================ -->
@@ -61,7 +61,7 @@ const themeIcon = computed(() => {
                 <!-- -------------------------------------------------------- -->
                 <!-- Language                                                  -->
                 <!-- -------------------------------------------------------- -->
-                <AppDropdown align="end">
+                <RabDropdown align="end">
                     <template #trigger="{ toggle }">
                         <button type="button" @click="toggle" :aria-label="t('settings.language')" class="inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5
                      text-sm font-medium text-gray-700 transition-colors
@@ -98,23 +98,23 @@ const themeIcon = computed(() => {
                             </li>
                         </ul>
                     </template>
-                </AppDropdown>
+                </RabDropdown>
 
                 <!-- -------------------------------------------------------- -->
                 <!-- Font size — hidden on small screens                       -->
                 <!-- -------------------------------------------------------- -->
                 <div class="hidden items-center gap-0.5 rounded-lg bg-gray-100 p-0.5
                  dark:bg-gray-800 sm:flex">
-                    <AppIconButton v-for="opt in fontSizeOptions" :key="opt.value" :label="opt.label"
+                    <RabIconButton v-for="opt in fontSizeOptions" :key="opt.value" :label="opt.label"
                         :active="fontSize === opt.value" @click="setFontSize(opt.value as 'sm' | 'md' | 'lg')">
                         <span class="text-xs font-semibold">{{ opt.icon }}</span>
-                    </AppIconButton>
+                    </RabIconButton>
                 </div>
 
                 <!-- -------------------------------------------------------- -->
                 <!-- Theme                                                     -->
                 <!-- -------------------------------------------------------- -->
-                <AppDropdown align="end">
+                <RabDropdown align="end">
                     <template #trigger="{ toggle }">
                         <button type="button" @click="toggle" :aria-label="t('settings.theme')" class="inline-flex h-9 w-9 items-center justify-center rounded-lg
                      text-gray-700 transition-colors hover:bg-gray-100
@@ -163,7 +163,7 @@ const themeIcon = computed(() => {
                             </li>
                         </ul>
                     </template>
-                </AppDropdown>
+                </RabDropdown>
 
                 <!-- Divider -->
                 <span class="mx-1 hidden h-6 w-px bg-gray-200 dark:bg-gray-700 sm:block" />
@@ -172,7 +172,7 @@ const themeIcon = computed(() => {
                 <!-- Auth                                                      -->
                 <!-- -------------------------------------------------------- -->
                 <template v-if="isAuthenticated">
-                    <AppDropdown align="end">
+                    <RabDropdown align="end">
                         <template #trigger="{ toggle }">
                             <button type="button" @click="toggle" class="inline-flex h-9 items-center gap-2 rounded-full
                        bg-gray-100 pe-3 ps-1 transition-colors
@@ -212,7 +212,7 @@ const themeIcon = computed(() => {
                                 </li>
                             </ul>
                         </template>
-                    </AppDropdown>
+                    </RabDropdown>
                 </template>
 
                 <NuxtLink v-else to="/login" class="inline-flex h-9 items-center rounded-lg bg-primary-600 px-3.5
@@ -229,6 +229,6 @@ const themeIcon = computed(() => {
         <!-- ============================================================ -->
         <!-- Mobile menu drawer                                           -->
         <!-- ============================================================ -->
-        <AppMobileMenu :open="mobileOpen" @close="mobileOpen = false" />
+        <RabMobileMenu :open="mobileOpen" @close="mobileOpen = false" />
     </header>
 </template>

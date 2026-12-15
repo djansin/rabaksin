@@ -63,7 +63,7 @@ const socialLinks = [
             <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-5">
                 <!-- Brand + tagline + social -->
                 <div class="lg:col-span-2">
-                    <AppLogo />
+                    <RabLogo />
 
                     <p class="mt-4 max-w-xs text-sm leading-6 text-gray-500 dark:text-gray-400">
                         {{ t('footer.tagline') }}

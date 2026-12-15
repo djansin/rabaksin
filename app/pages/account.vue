@@ -657,47 +657,47 @@ onMounted(loadSessions)
         </div>
 
         <!-- Toast -->
-        <AppToast :message="toastMessage" :type="toastType" @dismiss="toastMessage = null" />
+        <RabToast :message="toastMessage" :type="toastType" @dismiss="toastMessage = null" />
 
         <!-- ============================================================ -->
         <!-- Profile section                                              -->
         <!-- ============================================================ -->
-        <AppSectionCard :title="t('account.sections.profile')">
+        <RabSectionCard :title="t('account.sections.profile')">
             <div class="divide-y divide-gray-200 dark:divide-gray-800 -m-6">
                 <!-- Username -->
-                <AppAccountField :label="t('account.fields.username')" :value="user?.name ?? null"
+                <RabAccountField :label="t('account.fields.username')" :value="user?.name ?? null"
                     :not-set-label="t('account.fields.notSet')" :editing="editing === 'username'" :removable="false"
                     @edit="startEditUsername" @cancel="cancelEdit">
                     <form class="space-y-3" @submit.prevent="saveUsername">
-                        <AppFormField>
+                        <RabFormField>
                             <input v-model="newUsername" type="text" required class="input-field"
                                 :placeholder="t('account.username.placeholder')" />
-                        </AppFormField>
+                        </RabFormField>
                         <button type="submit" :disabled="isSavingUsername" class="btn-primary">
                             {{ isSavingUsername ? t('account.actions.verifying') : t('account.actions.save') }}
                         </button>
                     </form>
-                </AppAccountField>
+                </RabAccountField>
 
                 <!-- Email -->
-                <AppAccountField :label="t('account.fields.email')" :value="user?.email ?? null"
+                <RabAccountField :label="t('account.fields.email')" :value="user?.email ?? null"
                     :not-set-label="t('account.fields.notSet')" :editing="editing === 'email'"
                     :removing="editing === 'removeEmail'" @edit="startEditEmail" @remove="startRemoveEmail"
                     @cancel="cancelEdit">
                     <!-- Edit form (change email) -->
                     <div class="space-y-3">
-                        <AppFormField>
+                        <RabFormField>
                             <input v-model="newEmail" type="email" required class="input-field"
                                 :placeholder="t('account.email.placeholder')" />
-                        </AppFormField>
+                        </RabFormField>
                         <button v-if="!emailCodeSent" type="button" :disabled="isSendingEmailCode" class="btn-primary"
                             @click="requestEmailCode">
                             {{ isSendingEmailCode ? t('account.actions.sendingCode') : t('account.actions.sendCode') }}
                         </button>
                         <template v-else>
-                            <AppFormField>
-                                <AppCodeInput v-model="emailCode" :placeholder="t('account.email.codePlaceholder')" />
-                            </AppFormField>
+                            <RabFormField>
+                                <RabCodeInput v-model="emailCode" :placeholder="t('account.email.codePlaceholder')" />
+                            </RabFormField>
                             <button type="button" :disabled="isConfirmingEmail" class="btn-primary"
                                 @click="confirmEmailChange">
                                 {{ isConfirmingEmail ? t('account.actions.verifying') : t('account.actions.verify') }}
@@ -714,7 +714,7 @@ onMounted(loadSessions)
                                     t('account.actions.sendCode') }}
                             </button>
                             <template v-else>
-                                <AppCodeInput v-model="removeEmailCode"
+                                <RabCodeInput v-model="removeEmailCode"
                                     :placeholder="t('account.email.codePlaceholder')" />
                                 <button type="button" :disabled="isConfirmingRemoveEmail" class="btn-danger"
                                     @click="confirmRemoveEmail">
@@ -724,20 +724,20 @@ onMounted(loadSessions)
                             </template>
                         </div>
                     </template>
-                </AppAccountField>
+                </RabAccountField>
 
                 <!-- Phone -->
-                <AppAccountField :label="t('account.fields.phone')" :value="user?.phone ?? null"
+                <RabAccountField :label="t('account.fields.phone')" :value="user?.phone ?? null"
                     :not-set-label="t('account.fields.notSet')" :editing="editing === 'phone'"
                     :removing="editing === 'removePhone'" @edit="startEditPhone" @remove="startRemovePhone"
                     @cancel="cancelEdit">
                     <!-- Edit form (change phone) -->
                     <div class="space-y-3">
-                        <AppFormField :hint="t('account.phone.hint')"
+                        <RabFormField :hint="t('account.phone.hint')"
                             :error="newPhone && !phoneValid ? t('account.errors.phoneInvalid') : null">
                             <input v-model="newPhone" type="tel" required inputmode="tel" class="input-field"
                                 :placeholder="t('account.phone.placeholder')" />
-                        </AppFormField>
+                        </RabFormField>
                         <p v-if="newPhone && phoneValid" class="text-xs text-green-600 dark:text-green-400">
                             {{ normalizedPhone }}
                         </p>
@@ -746,9 +746,9 @@ onMounted(loadSessions)
                             {{ isSendingPhoneCode ? t('account.actions.sendingCode') : t('account.actions.sendCode') }}
                         </button>
                         <template v-else>
-                            <AppFormField>
-                                <AppCodeInput v-model="phoneCode" :placeholder="t('account.phone.codePlaceholder')" />
-                            </AppFormField>
+                            <RabFormField>
+                                <RabCodeInput v-model="phoneCode" :placeholder="t('account.phone.codePlaceholder')" />
+                            </RabFormField>
                             <button type="button" :disabled="isConfirmingPhone" class="btn-primary"
                                 @click="confirmPhoneChange">
                                 {{ isConfirmingPhone ? t('account.actions.verifying') : t('account.actions.verify') }}
@@ -765,7 +765,7 @@ onMounted(loadSessions)
                                     t('account.actions.sendCode') }}
                             </button>
                             <template v-else>
-                                <AppCodeInput v-model="removePhoneCode"
+                                <RabCodeInput v-model="removePhoneCode"
                                     :placeholder="t('account.phone.codePlaceholder')" />
                                 <button type="button" :disabled="isConfirmingRemovePhone" class="btn-danger"
                                     @click="confirmRemovePhone">
@@ -775,14 +775,14 @@ onMounted(loadSessions)
                             </template>
                         </div>
                     </template>
-                </AppAccountField>
+                </RabAccountField>
             </div>
-        </AppSectionCard>
+        </RabSectionCard>
 
         <!-- ============================================================ -->
         <!-- Security section                                             -->
         <!-- ============================================================ -->
-        <AppSectionCard :title="t('account.sections.security')">
+        <RabSectionCard :title="t('account.sections.security')">
             <div v-if="editing !== 'password'">
                 <button type="button" class="btn-secondary inline-flex items-center gap-2" @click="startEditPassword">
                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -803,30 +803,30 @@ onMounted(loadSessions)
                         {{ t('account.actions.cancel') }}
                     </button>
                 </div>
-                <AppFormField :label="t('account.password.current')">
+                <RabFormField :label="t('account.password.current')">
                     <input v-model="currentPassword" type="password" required autocomplete="current-password"
                         class="input-field" :placeholder="t('account.password.currentPlaceholder')" />
-                </AppFormField>
-                <AppFormField :label="t('account.password.new')">
+                </RabFormField>
+                <RabFormField :label="t('account.password.new')">
                     <input v-model="newPassword" type="password" required minlength="8" autocomplete="new-password"
                         class="input-field" :placeholder="t('account.password.newPlaceholder')" />
-                </AppFormField>
-                <AppFormField :label="t('account.password.confirm')"
+                </RabFormField>
+                <RabFormField :label="t('account.password.confirm')"
                     :error="newPasswordConfirm && !passwordsMatch ? t('account.errors.passwordMismatch') : null">
                     <input v-model="newPasswordConfirm" type="password" required minlength="8"
                         autocomplete="new-password" class="input-field"
                         :placeholder="t('account.password.confirmPlaceholder')" />
-                </AppFormField>
+                </RabFormField>
                 <button type="submit" :disabled="isChangingPassword || !passwordValid" class="btn-primary">
                     {{ isChangingPassword ? t('account.actions.verifying') : t('account.password.submit') }}
                 </button>
             </form>
-        </AppSectionCard>
+        </RabSectionCard>
 
         <!-- ============================================================ -->
         <!-- Sessions section                                             -->
         <!-- ============================================================ -->
-        <AppSectionCard :title="t('account.sections.sessions')" :padded="false">
+        <RabSectionCard :title="t('account.sections.sessions')" :padded="false">
             <div v-if="isLoadingSessions" class="p-6 text-center text-sm text-gray-500">...</div>
             <div v-else-if="sessions.length === 0" class="p-6 text-center text-sm text-gray-500 dark:text-gray-400">
                 {{ t('account.sessions.empty') }}
@@ -846,12 +846,12 @@ onMounted(loadSessions)
                     </button>
                 </li>
             </ul>
-        </AppSectionCard>
+        </RabSectionCard>
 
         <!-- ============================================================ -->
         <!-- Danger zone                                                  -->
         <!-- ============================================================ -->
-        <AppSectionCard :title="t('account.sections.danger')" variant="danger">
+        <RabSectionCard :title="t('account.sections.danger')" variant="danger">
             <div class="space-y-4">
                 <div class="flex flex-col gap-2 sm:flex-row">
                     <button type="button" class="btn-secondary" @click="logout">
@@ -881,26 +881,26 @@ onMounted(loadSessions)
                         <p class="text-sm text-red-700 dark:text-red-400">
                             {{ t('account.deactivate.description') }}
                         </p>
-                        <AppFormField :label="t('account.deactivate.password')">
+                        <RabFormField :label="t('account.deactivate.password')">
                             <input v-model="deactivatePassword" type="password" required autocomplete="current-password"
                                 class="input-field" :placeholder="t('account.deactivate.passwordPlaceholder')" />
-                        </AppFormField>
-                        <AppFormField :label="t('account.deactivate.reason')">
+                        </RabFormField>
+                        <RabFormField :label="t('account.deactivate.reason')">
                             <textarea v-model="deactivateReason" rows="2" class="input-field"
                                 :placeholder="t('account.deactivate.reasonPlaceholder')" />
-                        </AppFormField>
+                        </RabFormField>
                         <button type="submit" :disabled="isDeactivating" class="btn-danger">
                             {{ isDeactivating ? t('account.actions.deactivating') : t('account.actions.deactivate') }}
                         </button>
                     </form>
                 </div>
             </div>
-        </AppSectionCard>
+        </RabSectionCard>
 
         <!-- ============================================================ -->
         <!-- Confirmation dialog                                          -->
         <!-- ============================================================ -->
-        <AppConfirmDialog :open="!!confirmRequest" :title="confirmRequest?.title ?? ''"
+        <RabConfirmDialog :open="!!confirmRequest" :title="confirmRequest?.title ?? ''"
             :message="confirmRequest?.message ?? ''" :confirm-label="confirmRequest?.confirmLabel"
             :cancel-label="confirmRequest?.cancelLabel" :variant="confirmRequest?.variant ?? 'primary'"
             :loading="confirmLoading" @confirm="handleConfirm" @cancel="handleCancel" />

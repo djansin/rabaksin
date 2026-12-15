@@ -59,13 +59,13 @@ const navLinks = computed(() => [
                 <!-- Header -->
                 <div class="flex h-16 items-center justify-between border-b
                     border-gray-200 px-4 dark:border-gray-800">
-                    <AppLogo />
-                    <AppIconButton :label="t('nav.close')" @click="emit('close')">
+                    <RabLogo />
+                    <RabIconButton :label="t('nav.close')" @click="emit('close')">
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                             aria-hidden="true">
                             <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
                         </svg>
-                    </AppIconButton>
+                    </RabIconButton>
                 </div>
 
                 <!-- Scrollable body -->

@@ -196,11 +196,11 @@ const handleLogin = async () => {
                 <!-- STEP 1: Identifier                                    -->
                 <!-- ===================================================== -->
                 <form v-if="step === 'identifier'" class="space-y-4" @submit.prevent="handleIdentifierSubmit">
-                    <AppFormField :label="t('auth.fields.identifier')" for="identifier"
+                    <RabFormField :label="t('auth.fields.identifier')" for="identifier"
                         :hint="t('auth.fields.identifierHint')">
                         <input id="identifier" v-model="identifier" type="text" required autocomplete="username"
                             autofocus class="input-field" :placeholder="t('auth.fields.identifierPlaceholder')" />
-                    </AppFormField>
+                    </RabFormField>
 
                     <button type="submit" class="btn-primary w-full">
                         {{ t('auth.login.continue') }}
@@ -224,9 +224,9 @@ const handleLogin = async () => {
 
                     <!-- Code mode -->
                     <template v-if="useCodeMode">
-                        <AppFormField :label="t('auth.fields.code')" for="code">
-                            <AppCodeInput id="code" v-model="code" :placeholder="t('auth.fields.codePlaceholder')" />
-                        </AppFormField>
+                        <RabFormField :label="t('auth.fields.code')" for="code">
+                            <RabCodeInput id="code" v-model="code" :placeholder="t('auth.fields.codePlaceholder')" />
+                        </RabFormField>
 
                         <p v-if="codeSent" class="text-xs text-green-600 dark:text-green-400">
                             {{ t('auth.login.codeSent', { identifier }) }}
@@ -252,10 +252,10 @@ const handleLogin = async () => {
 
                     <!-- Password mode -->
                     <template v-else>
-                        <AppFormField :label="t('auth.fields.password')" for="password">
-                            <AppPasswordInput id="password" v-model="password" autocomplete="current-password"
+                        <RabFormField :label="t('auth.fields.password')" for="password">
+                            <RabPasswordInput id="password" v-model="password" autocomplete="current-password"
                                 :placeholder="t('auth.fields.passwordPlaceholder')" required />
-                        </AppFormField>
+                        </RabFormField>
 
                         <button v-if="canRequestCode" type="button" :disabled="isSendingCode"
                             class="btn-secondary w-full" @click="handleRequestCode">
@@ -290,6 +290,6 @@ const handleLogin = async () => {
         </div>
 
         <!-- Toast -->
-        <AppToast :message="toastMessage" :type="toastType" @dismiss="toastMessage = null" />
+        <RabToast :message="toastMessage" :type="toastType" @dismiss="toastMessage = null" />
     </div>
 </template>

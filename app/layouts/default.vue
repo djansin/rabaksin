@@ -12,12 +12,12 @@
 
 <template>
     <div class="app-shell">
-        <AppHeader />
+        <RabHeader />
 
         <main class="app-main">
             <slot />
         </main>
 
-        <AppFooter />
+        <RabFooter />
     </div>
 </template>

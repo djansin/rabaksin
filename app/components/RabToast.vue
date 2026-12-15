@@ -1,4 +1,3 @@
-<!-- app/components/AppToast.vue -->
 <script setup lang="ts">
 const props = withDefaults(
     defineProps<{
